@@ -485,7 +485,7 @@ body {
 }
 
 .coordinator-history-section .report-table th {
-    background: #0f5dfa;
+    background: #102b46;
     color: #fff;
     letter-spacing: 0.35px;
 }
@@ -615,7 +615,7 @@ body {
 }
 
 .technician-history-section .report-table th {
-    background: #0f5dfa;
+    background: #102b46;
     color: #fff;
     letter-spacing: 0.35px;
 }
@@ -700,7 +700,7 @@ body {
 }
 
 .reporter-history-section .report-table th {
-    background: #0f5dfa;
+    background: #102b46;
     color: #fff;
     letter-spacing: 0.55px;
 }

@@ -273,11 +273,11 @@ $displayName = (string) $currentUser['name'];
                     </datalist>
                 </div>
                 <div class="form-group">
-                    <label for="deskripsi">Deskripsi Masalah</label>
+                    <label for="deskripsi">Deskripsi Masalah <span class="required-mark" aria-hidden="true">*</label>
                     <textarea id="deskripsi" name="description" class="form-control textarea-control" placeholder="Jelaskan kendala yang terjadi..." rows="4"></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="buktiFoto">Foto bukti (opsional)</label>
+                    <label for="buktiFoto">Foto bukti<span class="required-mark" aria-hidden="true">*</label>
                     <input type="file" id="buktiFoto" name="evidence" class="form-control" accept="image/jpeg,image/png,image/webp">
                     <small class="evidence-hint">JPG, PNG, atau WebP. Maksimal 5 MB.</small>
                 </div>
