@@ -88,7 +88,7 @@
     padding: 18px;
     border: 1px solid #d8efec;
     border-radius: 14px;
-    background: linear-gradient(110deg, #e9f8f6, #f1f5ff);
+    background:  #e9f8f6;
 }
 
 .profile-photo-trigger {
@@ -121,7 +121,7 @@
     overflow: hidden;
     border: 4px solid #fff;
     border-radius: 50%;
-    background: linear-gradient(135deg, #d5f3ef, #e9eaff);
+    background:  #e9eaff;
     box-shadow: 0 0 0 3px #8cd8d0, 0 8px 18px rgba(16, 43, 70, 0.14);
     color: #087c7d;
     font-size: 36px;
@@ -192,7 +192,7 @@
     overflow: hidden;
     border-radius: 14px;
     border: 5px solid #fff;
-    background: linear-gradient(135deg, #dff6f1, #e9edff);
+    background: #e9edff;
     box-shadow: 0 0 0 3px #8cd8d0, 0 12px 30px rgba(16, 43, 70, 0.18);
     color: #087c7d;
     font-size: 72px;
@@ -251,7 +251,7 @@
     display: inline-block;
     padding: 5px 11px;
     border-radius: 999px;
-    background: linear-gradient(100deg, #daf4ef, #e3f0ff);
+    background: #e3f0ff;
     color: #08736e;
     font-size: 12px;
     font-weight: 700;

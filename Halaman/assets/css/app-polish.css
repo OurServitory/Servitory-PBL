@@ -13,7 +13,7 @@
 body {
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at 10% 0, rgba(7, 139, 141, 0.07), transparent 34rem),
+        radial(rgba(7, 139, 141, 0.07), transparent 34rem),
         var(--bg-color);
     color: var(--text-main);
     line-height: 1.55;
@@ -152,7 +152,7 @@ body {
 
 .welcome-banner {
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background: linear-gradient(118deg, #102b46 0%, #126774 68%, #078b8d 100%);
+    background: #078b8d 100%;
     box-shadow: 0 18px 38px rgba(16, 43, 70, 0.16);
 }
 
@@ -361,7 +361,7 @@ body {
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
-    background: linear-gradient(118deg, #102b46 0%, #126774 68%, #078b8d 100%);
+    background: #078b8d 100%;
     box-shadow: 0 16px 34px rgba(16, 43, 70, 0.15);
 }
 
@@ -404,11 +404,11 @@ body {
 }
 
 .coordinator-hero {
-    background: linear-gradient(118deg, #102b46 0%, #12576f 62%, #078b8d 100%);
+    background: #078b8d;
 }
 
 .technician-hero {
-    background: linear-gradient(118deg, #102b46 0%, #15517a 62%, #128c8d 100%);
+    background: #128c8d 100%;
 }
 
 .coordinator-dashboard .report-card {
@@ -419,7 +419,7 @@ body {
     padding: 14px;
     border: 1px solid #d9ece9;
     border-radius: 12px;
-    background: linear-gradient(120deg, #f0faf8, #f4f6ff);
+    background: #f0faf8;
 }
 
 .coordinator-dashboard .btn-confirm {
@@ -430,7 +430,7 @@ body {
     padding: clamp(18px, 3vw, 26px);
     border: 1px solid #dfeaf0;
     border-radius: 20px;
-    background: linear-gradient(145deg, #fff 20%, #f2f9fb 100%);
+    background: #f2f9fb;
     box-shadow: 0 14px 34px rgba(16, 43, 70, 0.07);
 }
 
@@ -442,7 +442,7 @@ body {
     border: 1px solid #d9e8ed;
     border-left: 4px solid var(--accent-color);
     border-radius: 14px;
-    background: linear-gradient(115deg, #f3faf9, #f2f5fc);
+    background: #f3faf9;
 }
 
 .coordinator-history-heading .eyebrow {
@@ -468,7 +468,7 @@ body {
     padding: 9px 13px;
     border: 1px solid #cce8e4;
     border-radius: 999px;
-    background: linear-gradient(105deg, #dff5f1, #eaf0ff);
+    background:#dff5f1;
     color: #08736e;
     font-size: 12px;
     font-weight: 600;
@@ -541,7 +541,7 @@ body {
 .technician-history-filters {
     padding: 20px 22px;
     border-radius: 16px;
-    background: linear-gradient(145deg, #fff, #f8fbfc);
+    background: #f8fbfc;
 }
 
 .technician-history-filter-heading {
@@ -566,7 +566,7 @@ body {
     padding: clamp(18px, 3vw, 26px);
     border: 1px solid #dfeaf0;
     border-radius: 20px;
-    background: linear-gradient(145deg, #fff 20%, #f2f9fb 100%);
+    background:#f2f9fb 100%;
     box-shadow: 0 14px 34px rgba(16, 43, 70, 0.07);
 }
 
@@ -578,7 +578,7 @@ body {
     border: 1px solid #d9e8ed;
     border-left: 4px solid var(--accent-color);
     border-radius: 14px;
-    background: linear-gradient(115deg, #f3faf9, #f2f5fc);
+    background: #f3faf9;
 }
 
 .technician-history-heading .eyebrow {
@@ -598,7 +598,7 @@ body {
     padding: 9px 13px;
     border: 1px solid #cce8e4;
     border-radius: 999px;
-    background: linear-gradient(105deg, #dff5f1, #eaf0ff);
+    background: #eaf0ff;
     color: #08736e;
     font-size: 12px;
     font-weight: 600;
@@ -653,12 +653,12 @@ body {
 
 .technician-dashboard .report-card {
     border-left: 4px solid var(--accent-color);
-    background: linear-gradient(145deg, #fff, #fbfdff);
+    background: #fbfdff;
 }
 
 .technician-dashboard .scheduling-section {
     border-left: 5px solid var(--accent-color);
-    background: linear-gradient(115deg, #fff8eb, #eff9f8);
+    background: #eff9f8;
 }
 
 .technician-dashboard .workflow-arrow {
@@ -671,7 +671,7 @@ body {
     padding: clamp(18px, 3vw, 26px);
     border: 1px solid #dfeaf0;
     border-radius: 20px;
-    background: linear-gradient(145deg, #fff 20%, #f2f9fb 100%);
+    background: #f2f9fb;
     box-shadow: 0 14px 34px rgba(16, 43, 70, 0.07);
 }
 

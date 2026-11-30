@@ -144,7 +144,7 @@ $displayName = (string) $currentUser['name'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pelapor / Dasbor - Servitory</title>
+    <title>Pelapor | Dasbor - Servitory</title>
     <link rel="stylesheet" href="../assets/css/dasbor.css?v=9">
     <link rel="stylesheet" href="../assets/css/app-polish.css?v=5">
 </head>
@@ -159,7 +159,7 @@ $displayName = (string) $currentUser['name'];
         <section class="welcome-banner">
             <div>
                 <span class="eyebrow">PORTAL PELAPOR</span>
-                <h1>Halo, <?= h(explode(' ', $displayName)[0]) ?> <span aria-hidden="true">👋</span></h1>
+                <h1>Selamat datang <?= h(explode(' ', $displayName)[0]) ?> <span aria-hidden="true"></span></h1>
                 <p>Pantau laporan fasilitas dan peralatan Anda dengan mudah.</p>
             </div>
             <div class="welcome-mark" aria-hidden="true"><img src="../assets/img/servitory-logo.png?v=2" alt=""></div>
@@ -192,7 +192,7 @@ $displayName = (string) $currentUser['name'];
                 <span class="plus-icon" aria-hidden="true">+</span>
                 <span class="create-report-copy">
                     <strong>Buat Laporan Baru</strong>
-                    <span>Laporkan ketidaktersediaan perangkat elektronik yang ada di ruangan Anda.</span>
+                    <span>Kendala perangkat elektronik yang ada di ruangan Anda.</span>
                 </span>
                 <span class="create-report-arrow" aria-hidden="true"></span>
             </button>
