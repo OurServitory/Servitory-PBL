@@ -268,7 +268,7 @@
     min-width: 0;
     padding: 14px 16px;
     border: 1px solid #e5edf2;
-    border-left: 4px solid #0f71fa;
+    border-left: 4px solid #0f71fa 67%;
     border-radius: 11px;
     background: #f0faf8;
 }
@@ -279,7 +279,7 @@
 }
 
 .profile-details > div:nth-child(3) {
-    border-left-color: #0f71fa;
+    border-left-color: #0f71fa 67%;
     background: #fff7ed;
 }
 
