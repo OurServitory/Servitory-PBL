@@ -580,13 +580,6 @@ body {
     min-height: 38px;
 }
 
-.btn-terima:focus-visible,
-.btn-tolak:focus-visible,
-.btn-jadwal:focus-visible,
-.btn-logout:focus-visible {
-    outline: 3px solid rgba(209, 108, 0, 0.4);
-    outline-offset: 2px;
-}
 
 .section-block {
     margin-bottom: 28px;

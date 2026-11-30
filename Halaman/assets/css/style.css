@@ -189,13 +189,7 @@ body {
     transition: background-color 0.2s;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid rgba(245, 130, 32, 0.4);
-    outline-offset: 2px;
-}
+
 
 .btn-login:hover {
     background-color: var(--button-hover);
@@ -249,8 +243,7 @@ select:focus-visible {
 
 body {
     background:
-        radial-gradient(ellipse at 12% 0, rgba(7, 153, 155, 0.08), transparent 32rem),
-        var(--bg-color);
+         rgba(7, 153, 155, 0.08), transparent 32rem;
 }
 
 .login-card {

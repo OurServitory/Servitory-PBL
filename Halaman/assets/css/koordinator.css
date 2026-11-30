@@ -56,11 +56,6 @@
     background: #087f82;
 }
 
-.confirmation-form select:focus-visible,
-.btn-confirm:focus-visible {
-    outline: 3px solid rgba(245, 130, 32, 0.4);
-    outline-offset: 2px;
-}
 
 @media (max-width: 520px) {
     .reports-grid {

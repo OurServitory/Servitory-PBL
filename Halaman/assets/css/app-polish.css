@@ -485,7 +485,7 @@ body {
 }
 
 .coordinator-history-section .report-table th {
-    background: linear-gradient(105deg, #102b46, #176b72);
+    background: #0f5dfa;
     color: #fff;
     letter-spacing: 0.35px;
 }
@@ -615,7 +615,7 @@ body {
 }
 
 .technician-history-section .report-table th {
-    background: linear-gradient(105deg, #102b46, #176b72);
+    background: #0f5dfa;
     color: #fff;
     letter-spacing: 0.35px;
 }
@@ -689,7 +689,7 @@ body {
 
 .reporter-history-section .report-count {
     border: 1px solid #cce8e4;
-    background: linear-gradient(105deg, #dff5f1, #eaf0ff);
+    background: #eaf0ff;
     color: #08736e;
 }
 
@@ -700,7 +700,7 @@ body {
 }
 
 .reporter-history-section .report-table th {
-    background: linear-gradient(105deg, #102b46, #176b72);
+    background: #0f5dfa;
     color: #fff;
     letter-spacing: 0.55px;
 }
@@ -742,15 +742,6 @@ body {
     font-weight: 700;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-    outline: 3px solid rgba(242, 138, 54, 0.5);
-    outline-offset: 3px;
-}
 
 @media (max-width: 700px) {
     .navbar {

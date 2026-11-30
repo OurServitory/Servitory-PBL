@@ -13,7 +13,7 @@
     padding: 26px 30px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 18px;
-    background: linear-gradient(118deg, #102b46 0%, #126774 68%, #078b8d 100%);
+    background: #0fd7fa;
     box-shadow: 0 16px 34px rgba(16, 43, 70, 0.16);
 }
 
@@ -212,7 +212,7 @@
     bottom: 0;
     left: 0;
     padding: 12px;
-    background: linear-gradient(transparent, rgba(11, 42, 74, 0.9));
+    background: rgba(11, 42, 74, 0.9);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -268,23 +268,23 @@
     min-width: 0;
     padding: 14px 16px;
     border: 1px solid #e5edf2;
-    border-left: 4px solid #20a6a0;
+    border-left: 4px solid #0f71fa;
     border-radius: 11px;
     background: #f0faf8;
 }
 
 .profile-details > div:nth-child(2) {
-    border-left-color: #6984dc;
+    border-left-color: #0fd7fa;
     background: #f3f5ff;
 }
 
 .profile-details > div:nth-child(3) {
-    border-left-color: #ed9a4a;
+    border-left-color: #0f71fa;
     background: #fff7ed;
 }
 
 .profile-details > div:nth-child(4) {
-    border-left-color: #9774d5;
+    border-left-color: #0fd7fa;
     background: #f7f3ff;
 }
 
