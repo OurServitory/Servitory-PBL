@@ -440,7 +440,6 @@ body {
     margin-bottom: 18px;
     padding: 18px 20px;
     border: 1px solid #d9e8ed;
-    border-left: 4px solid var(--accent-color);
     border-radius: 14px;
     background: #f3faf9;
 }
@@ -576,7 +575,6 @@ body {
     margin-bottom: 18px;
     padding: 18px 20px;
     border: 1px solid #d9e8ed;
-    border-left: 4px solid var(--accent-color);
     border-radius: 14px;
     background: #f3faf9;
 }
@@ -652,12 +650,10 @@ body {
 }
 
 .technician-dashboard .report-card {
-    border-left: 4px solid var(--accent-color);
     background: #fbfdff;
 }
 
 .technician-dashboard .scheduling-section {
-    border-left: 5px solid var(--accent-color);
     background: #eff9f8;
 }
 
@@ -684,7 +680,6 @@ body {
 
 .reporter-history-section .section-heading > div {
     padding-left: 14px;
-    border-left: 4px solid var(--accent-color);
 }
 
 .reporter-history-section .report-count {
