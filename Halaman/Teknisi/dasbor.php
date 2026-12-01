@@ -33,7 +33,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $maxEvidenceBytes
             );
             $error = $uploadResult['error'];
-            if ($error === '' && $uploadResult['data'] !== null) {
+            if ($error === '' && $uploadResult['data'] === null) {
+                $error = 'Foto bukti perbaikan wajib diunggah sebelum laporan dapat ditandai selesai.';
+            } elseif ($error === '') {
                 $completionEvidenceHex = bin2hex($uploadResult['data']);
                 $completionEvidenceMime = $uploadResult['mime'];
             }
@@ -52,7 +54,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     "UPDATE reports
                      SET status = :new_status, technician_id = :technician_id,
                          completed_at = CURRENT_TIMESTAMP,
-                         completion_evidence_data = decode(NULLIF(:completion_evidence_hex, ''), 'hex'),
+                         completion_evidence_data = decode(:completion_evidence_hex, 'hex'),
                          completion_evidence_mime = :completion_evidence_mime
                      WHERE id = :id AND status = :status
                        AND (technician_id IS NULL OR technician_id = :technician_match)
@@ -205,8 +207,8 @@ $pendingCount = count(array_filter($reports, static fn ($report) => $report['sta
                                         <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
                                         <input type="hidden" name="tab" value="<?= h($tabId) ?>">
                                         <input type="hidden" name="report_id" value="<?= (int) $report['id'] ?>">
-                                        <label for="completion-evidence-<?= (int) $report['id'] ?>">Foto bukti perbaikan (opsional)</label>
-                                        <input id="completion-evidence-<?= (int) $report['id'] ?>" type="file" name="completion_evidence" accept="image/jpeg,image/png,image/webp">
+                                        <label for="completion-evidence-<?= (int) $report['id'] ?>">Foto bukti perbaikan (wajib)</label>
+                                        <input id="completion-evidence-<?= (int) $report['id'] ?>" type="file" name="completion_evidence" accept="image/jpeg,image/png,image/webp" required>
                                         <small>JPG, PNG, atau WebP. Maksimal 5 MB.</small>
                                         <button class="btn-terima" type="submit" name="action" value="complete">Tandai Selesai</button>
                                     </form>
