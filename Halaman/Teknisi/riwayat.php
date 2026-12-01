@@ -16,9 +16,11 @@ $sort = ($_GET['sort'] ?? 'newest') === 'oldest' ? 'oldest' : 'newest';
 $page = max(1, filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT) ?: 1);
 $perPage = 8;
 
+// Menolak status filter yang tidak ada dalam daftar status aplikasi.
 if (!in_array($status, $statuses, true)) {
     $status = '';
 }
+// Membersihkan nilai tanggal agar hanya format YYYY-MM-DD yang diterima.
 foreach (['dateFrom', 'dateTo'] as $dateVariable) {
     if ($$dateVariable !== '') {
         $date = DateTime::createFromFormat('!Y-m-d', $$dateVariable);
@@ -33,6 +35,7 @@ if ($technicianId !== '' && !ctype_digit((string) $technicianId)) {
 
 $where = ['r.confirmed_at IS NOT NULL', 'r.urgency IS NOT NULL'];
 $parameters = [];
+// Menyusun kondisi SQL secara dinamis sesuai filter yang dipilih pengguna.
 if ($query !== '') {
     $where[] = '(r.ticket ILIKE :query_ticket OR r.title ILIKE :query_title OR r.description ILIKE :query_description)';
     $parameters['query_ticket'] = '%' . $query . '%';
@@ -77,6 +80,7 @@ $locations = $pdo->query(
 $technicians = $pdo->query("SELECT id, name FROM users WHERE role = 'teknisi' ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 
 if (($_GET['export'] ?? '') === 'csv') {
+    // Mengekspor seluruh hasil filter ke file CSV dengan BOM UTF-8.
     $statement = $pdo->prepare($selectSql . $fromSql . $whereSql . " ORDER BY r.reported_at $orderSql");
     $statement->execute($parameters);
     header('Content-Type: text/csv; charset=UTF-8');

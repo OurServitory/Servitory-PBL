@@ -8,6 +8,7 @@ $username = '';
 $email = '';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // Memvalidasi token CSRF sebelum memproses formulir.
     verifyCsrfToken();
     $name = trim($_POST['name'] ?? '');
     $username = trim($_POST['username'] ?? '');
@@ -15,18 +16,22 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $password = $_POST['password'] ?? '';
     $passwordConfirmation = $_POST['password_confirmation'] ?? '';
 
+    // Validasi nama lengkap.
     if ($name === '' || mb_strlen($name) > 120) {
         $errors[] = 'Nama wajib diisi dan maksimal 120 karakter.';
     }
 
+    // Validasi format dan panjang username.
     if (!preg_match('/^[a-zA-Z0-9_.-]{3,60}$/', $username)) {
         $errors[] = 'Username harus 3-60 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.';
     }
 
+    // Validasi format dan panjang email.
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
         $errors[] = 'Masukkan alamat email yang valid.';
     }
 
+    // Validasi panjang password dan kecocokan konfirmasi.
     if (strlen($password) < 8) {
         $errors[] = 'Password harus terdiri dari minimal 8 karakter.';
     }
@@ -37,6 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     if ($errors === []) {
         try {
+            // Menyimpan akun baru sebagai pelapor dengan password terenkripsi.
             $statement = $pdo->prepare(
                 'INSERT INTO users (name, username, email, password_hash, role)
                  VALUES (:name, :username, :email, :password_hash, :role)'

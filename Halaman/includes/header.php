@@ -1,4 +1,5 @@
 <?php
+// Mengambil status foto profil untuk menentukan tampilan avatar pada header.
 $headerProfilePhotoStatement = $pdo->prepare(
     'SELECT profile_photo_mime FROM users WHERE id = :id'
 );

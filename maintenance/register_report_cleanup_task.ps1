@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
+# Cari executable PHP dan lokasi skrip pembersihan.
 $phpCommand = Get-Command php -ErrorAction Stop
 $phpPath = $phpCommand.Source
 $cleanupScript = Join-Path $PSScriptRoot 'cleanup_old_reports.php'

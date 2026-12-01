@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/koneksi.php';
 
+// Membatasi foto profil agar hanya dapat diakses oleh pengguna yang login.
 $viewer = currentUser();
 $viewerId = filter_var($viewer['id'] ?? null, FILTER_VALIDATE_INT);
 if (authTabId() === '' || $viewerId === false

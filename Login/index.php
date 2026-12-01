@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../Halaman/includes/koneksi.php';
 require_once __DIR__ . '/../Halaman/includes/auth.php';
 
+// Menyiapkan status pesan dan nilai form.
 $registered = isset($_GET['registered']) && $_GET['registered'] === '1';
 $error = '';
 $username = '';

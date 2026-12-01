@@ -21,11 +21,13 @@ $message = isset($_GET['updated']) ? 'Foto profil berhasil diperbarui.' : '';
 $error = '';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // Memvalidasi unggahan foto profil sebelum memperbarui akun.
     verifyCsrfToken();
     $uploadResult = validateProfilePhotoUpload($_FILES['profile_photo'] ?? null, 5 * 1024 * 1024);
     $error = $uploadResult['error'];
 
     if ($error === '') {
+        // Mengubah foto profil menjadi data biner sebelum disimpan ke database.
         $statement = $pdo->prepare(
             "UPDATE users
              SET profile_photo_data = decode(:photo_hex, 'hex'),

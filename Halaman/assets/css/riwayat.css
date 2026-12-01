@@ -1,4 +1,6 @@
-/* Styling Khusus Halaman Riwayat Seluruh Laporan */
+/* Riwayat laporan */
+
+/* Header halaman */
 .page-header-row {
     display: flex;
     justify-content: space-between;
@@ -27,7 +29,7 @@
     background-color: #f0f0f0;
 }
 
-/* Filter Card */
+/* Filter laporan */
 .filter-card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -92,7 +94,7 @@
     cursor: pointer;
 }
 
-/* Pagination Footer */
+/* Pagination */
 .table-footer {
     display: flex;
     justify-content: space-between;

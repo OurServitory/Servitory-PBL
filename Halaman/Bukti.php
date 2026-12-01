@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 
+// Memastikan pengguna memiliki sesi dan role yang diizinkan membuka bukti.
 $viewer = currentUser();
 $role = $viewer['role'] ?? '';
 $viewerId = filter_var($viewer['id'] ?? null, FILTER_VALIDATE_INT);
@@ -24,6 +25,7 @@ if (!is_string($evidenceSource) || !in_array($evidenceSource, ['report', 'comple
 require_once __DIR__ . '/includes/koneksi.php';
 require_once __DIR__ . '/includes/report_evidence.php';
 
+// Ambil bukti awal dan bukti perbaikan yang dimiliki laporan.
 $statement = $pdo->prepare(
     'SELECT reporter_id, confirmed_at, evidence_data, evidence_mime,
             completion_evidence_data, completion_evidence_mime

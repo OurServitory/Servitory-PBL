@@ -1,8 +1,10 @@
 <?php
+// Memulai sesi bila belum aktif agar autentikasi dapat digunakan lintas halaman.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+// Membuat atau mengambil token CSRF yang dipakai untuk memvalidasi permintaan POST.
 function csrfToken(): string
 {
     if (!isset($_SESSION['csrf_token'])) {
@@ -12,6 +14,7 @@ function csrfToken(): string
     return $_SESSION['csrf_token'];
 }
 
+// Membaca ID tab autentikasi dari form atau parameter URL.
 function authTabId(): string
 {
     $tabId = $_POST['tab'] ?? $_GET['tab'] ?? '';
@@ -22,6 +25,7 @@ function authTabId(): string
     return $tabId;
 }
 
+// Mengambil data pengguna yang sedang login pada tab browser tertentu.
 function currentUser(): array
 {
     $tabId = authTabId();
@@ -35,6 +39,7 @@ function currentUser(): array
     return is_array($user) ? $user : [];
 }
 
+// Menambahkan parameter tab ke URL agar sesi login terpisah antar-tab.
 function tabUrl(string $url): string
 {
     $tabId = authTabId();
@@ -62,6 +67,7 @@ function tabUrl(string $url): string
     return $result;
 }
 
+// Memeriksa token CSRF; permintaan dihentikan jika token tidak cocok.
 function verifyCsrfToken(): void
 {
     $token = $_POST['csrf_token'] ?? '';
@@ -71,6 +77,7 @@ function verifyCsrfToken(): void
     }
 }
 
+// Mengarahkan pengguna yang tidak memiliki role yang diperlukan ke halaman login.
 function requireRole(string $role): void
 {
     $tabId = authTabId();
@@ -80,6 +87,7 @@ function requireRole(string $role): void
     }
 }
 
+// Melakukan escape HTML agar input pengguna aman ditampilkan di halaman.
 function h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

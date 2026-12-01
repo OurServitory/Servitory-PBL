@@ -1,7 +1,9 @@
+/* Halaman profil */
 .profile-page {
     max-width: 860px;
 }
 
+/* Header profil */
 .profile-heading {
     position: relative;
     overflow: hidden;
@@ -73,6 +75,7 @@
     background: rgba(255, 255, 255, 0.17);
 }
 
+/* Kartu profil */
 .profile-card {
     padding: clamp(20px, 5vw, 36px);
     border: 1px solid #e0e9ef;
@@ -81,6 +84,7 @@
     box-shadow: 0 16px 38px rgba(16, 43, 70, 0.09);
 }
 
+/* Foto profil */
 .profile-summary {
     display: flex;
     align-items: center;
@@ -134,6 +138,7 @@
     object-fit: cover;
 }
 
+/* Modal foto */
 .profile-photo-dialog {
     position: fixed;
     inset: 50% auto auto 50%;
@@ -257,6 +262,7 @@
     font-weight: 700;
 }
 
+/* Detail pengguna */
 .profile-details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

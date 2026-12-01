@@ -12,6 +12,7 @@ $maxEvidenceBytes = 5 * 1024 * 1024;
 require_once __DIR__ . '/../includes/report_evidence.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // Membaca aksi teknisi dan memastikan ID laporan valid.
     verifyCsrfToken();
     $action = $_POST['action'] ?? '';
     $reportId = filter_var($_POST['report_id'] ?? null, FILTER_VALIDATE_INT);
@@ -25,8 +26,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!$reportId || !isset($transitions[$action])) {
         $error = 'Aksi laporan tidak valid.';
     } else {
+        // Menolak atau menjadwalkan laporan milik teknisi.
         $completionEvidenceHex = '';
         $completionEvidenceMime = null;
+        // Foto bukti perbaikan wajib divalidasi untuk aksi penyelesaian.
         if ($action === 'complete') {
             $uploadResult = validateReportEvidenceUpload(
                 $_FILES['completion_evidence'] ?? null,
@@ -44,12 +47,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if ($error === '') {
             [$fromStatus, $toStatus, $assignOnAccept] = $transitions[$action];
             if ($assignOnAccept) {
+                // Terima laporan dan tugaskan kepada teknisi yang sedang login.
                 $statement = $pdo->prepare(
                     "UPDATE reports SET technician_id = :technician_id
                      WHERE id = :id AND status = :status AND technician_id IS NULL
                        AND confirmed_at IS NOT NULL AND urgency IS NOT NULL"
                 );
             } elseif ($action === 'complete') {
+                // Simpan bukti perbaikan dan ubah status menjadi selesai.
                 $statement = $pdo->prepare(
                     "UPDATE reports
                      SET status = :new_status, technician_id = :technician_id,
@@ -117,6 +122,7 @@ $statement = $pdo->prepare(
 );
 $statement->execute(['technician_id' => $technicianId]);
 $reports = $statement->fetchAll(PDO::FETCH_ASSOC);
+// Menghitung jumlah laporan baru yang belum diambil teknisi mana pun.
 $pendingCount = count(array_filter($reports, static fn ($report) => $report['status'] === 'Diterima' && $report['technician_name'] === null));
 ?>
 <!DOCTYPE html>

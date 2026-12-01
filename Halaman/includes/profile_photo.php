@@ -1,4 +1,5 @@
 <?php
+// Memvalidasi file foto profil, termasuk ukuran, tipe MIME, dan resolusi gambar.
 function validateProfilePhotoUpload($upload, int $maxBytes): array
 {
     $result = ['error' => '', 'data' => null, 'mime' => null];

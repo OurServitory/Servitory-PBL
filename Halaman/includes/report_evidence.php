@@ -1,4 +1,5 @@
 <?php
+// Memetakan tipe gambar bukti yang diperbolehkan ke ekstensi file.
 function reportEvidenceMimeExtensions(): array
 {
     return [
@@ -8,6 +9,7 @@ function reportEvidenceMimeExtensions(): array
     ];
 }
 
+// Memvalidasi unggahan bukti awal atau bukti perbaikan dan mengembalikan datanya.
 function validateReportEvidenceUpload($upload, int $maxBytes): array
 {
     $result = ['error' => '', 'data' => null, 'mime' => null];

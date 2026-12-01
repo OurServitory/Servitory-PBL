@@ -1,7 +1,10 @@
 (function() {
+    // Interval pemuatan ulang data dalam milidetik.
     const intervalMilliseconds = 5000;
+    // Mencegah permintaan pembaruan berjalan bersamaan.
     let updateInProgress = false;
 
+    // Mengambil ulang halaman dan mengganti hanya area data yang ditandai.
     async function updateLiveContent() {
         const currentContent = document.querySelector('[data-live-updates]');
         const activeElement = document.activeElement;

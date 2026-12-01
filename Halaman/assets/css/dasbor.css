@@ -1,3 +1,4 @@
+/* Dashboard pelapor */
 /* Pengaturan Dasar & Variabel */
 :root {
     --primary-color: #0b2a4a;
@@ -218,9 +219,7 @@ body {
     border-color: #c3e6cb;
 }
 
-/* ===========================
-   STYLING MODAL / POP-UP
-   =========================== */
+/* STYLING MODAL / POP-UP */
 .modal-overlay {
     display: none; /* Sembunyikan secara default */
     position: fixed;

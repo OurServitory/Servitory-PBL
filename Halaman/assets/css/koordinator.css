@@ -1,7 +1,9 @@
+/* Halaman koordinator */
 .main-container {
     max-width: 1120px;
 }
 
+/* Judul */
 .section-header-top h1 {
     margin-top: 5px;
     color: var(--text-main);
@@ -15,6 +17,7 @@
     letter-spacing: 1px;
 }
 
+/* Form konfirmasi */
 .confirmation-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -57,6 +60,7 @@
 }
 
 
+/* Tampilan mobile */
 @media (max-width: 520px) {
     .reports-grid {
         grid-template-columns: minmax(0, 1fr);

@@ -9,6 +9,7 @@ $tabId = authTabId();
 $reporterId = (int) $currentUser['id'];
 $error = '';
 $maxEvidenceBytes = 5 * 1024 * 1024;
+// Daftar lokasi ruang yang dapat dipilih pada formulir laporan.
 $locations = [
     'RT 1',
     'RT 2',
@@ -59,6 +60,7 @@ $locations = [
 ];
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // Memvalidasi permintaan dan membaca data laporan.
     verifyCsrfToken();
     $title = trim($_POST['title'] ?? '');
     $location = trim($_POST['location'] ?? '');
@@ -73,6 +75,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     } elseif (!in_array($location, $locations, true)) {
         $error = 'Pilih lokasi dari daftar nama ruang yang tersedia.';
     } else {
+        // Memeriksa format, ukuran, dan resolusi foto bukti.
         $upload = $_FILES['evidence'] ?? null;
         if ($upload !== null) {
             $uploadResult = validateReportEvidenceUpload($upload, $maxEvidenceBytes);
@@ -84,6 +87,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
 
         if ($error === '') {
+            // Menyimpan laporan dan menghasilkan nomor tiket unik.
             $statement = $pdo->prepare(
                 "INSERT INTO reports (
                     ticket, title, location, description, reporter_id, evidence_data, evidence_mime
@@ -292,6 +296,7 @@ $displayName = (string) $currentUser['name'];
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <script>
+        // Mengelola pembukaan dan penutupan dialog laporan baru.
         const modal = document.getElementById('reportModal');
         const closeBtn = document.getElementById('closeModalBtn');
         const cancelBtn = document.getElementById('cancelBtn');

@@ -10,13 +10,16 @@ $message = isset($_GET['confirmed']) ? 'Urgensi berhasil ditentukan dan laporan 
 $error = '';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // Memvalidasi input sebelum mengubah status dan urgensi laporan.
     verifyCsrfToken();
     $reportId = filter_var($_POST['report_id'] ?? null, FILTER_VALIDATE_INT);
     $urgency = $_POST['urgency'] ?? '';
 
+    // Memastikan ID dan tingkat urgensi berasal dari pilihan yang valid.
     if (!$reportId || !in_array($urgency, $urgencies, true)) {
         $error = 'Laporan atau tingkat urgensi tidak valid.';
     } else {
+        // Menandai laporan diterima, hanya jika belum pernah dikonfirmasi.
         $statement = $pdo->prepare(
             "UPDATE reports
              SET urgency = :urgency, status = 'Diterima', confirmed_at = CURRENT_TIMESTAMP
@@ -37,6 +40,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
+// Mengambil laporan yang masih menunggu konfirmasi koordinator.
 $reports = $pdo->query(
     "SELECT r.id, r.ticket, r.title, r.location, r.description, r.reported_at, r.evidence_mime,
             reporter.name AS reporter_name
