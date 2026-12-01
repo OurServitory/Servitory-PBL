@@ -149,8 +149,8 @@ $displayName = (string) $currentUser['name'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pelapor | Dasbor - Servitory</title>
-    <link rel="stylesheet" href="../assets/css/dasbor.css?v=9">
-    <link rel="stylesheet" href="../assets/css/app-polish.css?v=5">
+    <link rel="stylesheet" href="../assets/css/dasbor.css?v=10">
+    <link rel="stylesheet" href="../assets/css/app-polish.css?v=7">
 </head>
 <body class="reporter-dashboard">
     <?php

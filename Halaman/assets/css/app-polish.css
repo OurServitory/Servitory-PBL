@@ -862,3 +862,12 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+body.reporter-dashboard,
+body.technician-dashboard,
+body.coordinator-dashboard {
+    background:
+        linear-gradient(rgba(243, 247, 248, 0.72), rgba(243, 247, 248, 0.88)),
+        url("../img/servitory-logo.png?v=3") center 120px / 1100px auto no-repeat fixed,
+        var(--bg-color);
+}

@@ -75,7 +75,7 @@ $statusClasses = [
     <title>Koordinator / Dasbor - Servitory</title>
     <link rel="stylesheet" href="../assets/css/teknisi.css">
     <link rel="stylesheet" href="../assets/css/koordinator.css">
-    <link rel="stylesheet" href="../assets/css/app-polish.css?v=6">
+    <link rel="stylesheet" href="../assets/css/app-polish.css?v=7">
 </head>
 
 <body class="coordinator-dashboard">
@@ -116,13 +116,16 @@ $statusClasses = [
                             <p class="report-detail"><strong>Pelapor:</strong> <?= h($report['reporter_name']) ?></p>
                             <p class="report-detail"><strong>Lokasi:</strong> <?= h($report['location']) ?></p>
                             <p class="report-detail"><strong>Tanggal:</strong>
-                                <?= h(date('d M Y', strtotime($report['reported_at']))) ?></p>
+                                <?= h(date('d M Y', strtotime($report['reported_at']))) ?>
+                            </p>
                             <details class="report-description">
                                 <summary>Lihat deskripsi</summary>
                                 <p><?= nl2br(h($report['description'])) ?></p>
                             </details>
                             <?php if ($report['evidence_mime'] !== null): ?>
-                                <p class="report-detail"><strong>Bukti:</strong> <a class="evidence-link" href="<?= h(tabUrl('../Bukti.php?id=' . (int) $report['id'])) ?>" target="_blank" rel="noopener">Lihat foto</a></p>
+                                <p class="report-detail"><strong>Bukti:</strong> <a class="evidence-link"
+                                        href="<?= h(tabUrl('../Bukti.php?id=' . (int) $report['id'])) ?>" target="_blank"
+                                        rel="noopener">Lihat foto</a></p>
                             <?php endif; ?>
                             <form class="confirmation-form" method="post" action="dasbor.php">
                                 <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
@@ -148,7 +151,8 @@ $statusClasses = [
                 <div>
                     <span class="eyebrow">PEMANTAUAN PENANGANAN</span>
                     <h2>Riwayat laporan masuk</h2>
-                    <p class="coordinator-history-description">Pantau urgensi dan perkembangan setiap laporan yang telah dikonfirmasi.</p>
+                    <p class="coordinator-history-description">Pantau urgensi dan perkembangan setiap laporan yang telah
+                        dikonfirmasi.</p>
                 </div>
                 <span class="coordinator-history-count">
                     <strong><?= count($historyReports) ?></strong> laporan terkonfirmasi
@@ -179,10 +183,13 @@ $statusClasses = [
                                     <td><span class="coordinator-history-ticket"><?= h($report['ticket']) ?></span></td>
                                     <td><?= h($report['title']) ?></td>
                                     <td><?= h(date('d M Y', strtotime($report['reported_at']))) ?></td>
-                                    <td><?= $report['completed_at'] === null ? '-' : h(date('d M Y, H:i', strtotime($report['completed_at']))) ?></td>
+                                    <td><?= $report['completed_at'] === null ? '-' : h(date('d M Y, H:i', strtotime($report['completed_at']))) ?>
+                                    </td>
                                     <td>
                                         <?php if ($report['evidence_mime'] !== null): ?>
-                                            <a class="evidence-link" href="<?= h(tabUrl('../Bukti.php?id=' . (int) $report['id'])) ?>" target="_blank" rel="noopener">Lihat foto</a>
+                                            <a class="evidence-link"
+                                                href="<?= h(tabUrl('../Bukti.php?id=' . (int) $report['id'])) ?>" target="_blank"
+                                                rel="noopener">Lihat foto</a>
                                         <?php else: ?>
                                             -
                                         <?php endif; ?>

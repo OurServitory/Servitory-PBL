@@ -133,7 +133,7 @@ $pendingCount = count(array_filter($reports, static fn ($report) => $report['sta
     <title>Teknisi / Dasbor - Servitory</title>
     <link rel="stylesheet" href="../assets/css/teknisi.css?v=3">
     <link rel="stylesheet" href="../assets/css/riwayat.css">
-    <link rel="stylesheet" href="../assets/css/app-polish.css?v=5">
+    <link rel="stylesheet" href="../assets/css/app-polish.css?v=7">
 </head>
 <body class="technician-dashboard">
     <?php

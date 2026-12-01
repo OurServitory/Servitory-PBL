@@ -62,7 +62,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - Servitory</title>
-    <link rel="stylesheet" href="../Halaman/assets/css/style.css?v=4">
+    <link rel="stylesheet" href="../Halaman/assets/css/style.css?v=5">
 </head>
 <body>
 
