@@ -2,7 +2,7 @@
 /* Pengaturan Dasar & Variabel */
 :root {
     --primary-color: #0b2a4a;
-    --secondary-color: #07999b;
+    --secondary-color: #025a5c;
     --accent-color: #f58220;
     --bg-color: #f3f7f8;
     --border-color: #dce7e9;
@@ -347,7 +347,7 @@ body {
 /* Dashboard refresh */
 :root {
     --primary-color: #0b2a4a;
-    --secondary-color: #07999b;
+    --secondary-color: #025a5c;
     --accent-color: #f58220;
     --bg-color: #f3f7f8;
     --border-color: #dce7e9;
@@ -923,7 +923,7 @@ body {
 }
 
 .modal-form .form-control:focus {
-    border-color: #07999b;
+    border-color: #025a5c;
     box-shadow: 0 0 0 3px rgba(7, 153, 155, 0.14);
 }
 
@@ -944,7 +944,7 @@ body {
 }
 
 .btn-submit {
-    background: #07999b;
+    background: #025a5c;
 }
 
 .btn-submit:hover {
@@ -1070,7 +1070,7 @@ body {
 /* Servitory brand palette: navy, teal, and orange. */
 :root {
     --primary-color: #0b2a4a;
-    --secondary-color: #07999b;
+    --secondary-color: #025a5c;
     --accent-color: #f58220;
     --bg-color: #f3f7f8;
     --border-color: #dce7e9;

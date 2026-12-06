@@ -1,7 +1,7 @@
 /* Warna utama */
 :root {
     --primary-color: #102b46;
-    --secondary-color: #078b8d;
+    --secondary-color: #102B46;
     --accent-color: #f28a36;
     --bg-color: #f4f7fa;
     --border-color: #e2e8ef;
@@ -328,7 +328,7 @@ body {
 }
 
 .report-description summary:hover {
-    color: #075e61;
+    color: #025a5c;
 }
 
 .confirmation-form select,
@@ -367,7 +367,7 @@ body {
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
-    background: #078b8d 100%;
+    background: #103B46 70%;
     box-shadow: 0 16px 34px rgba(16, 43, 70, 0.15);
 }
 
@@ -410,11 +410,11 @@ body {
 }
 
 .coordinator-hero {
-    background: #078b8d;
+    background: #102B46 70%;
 }
 
 .technician-hero {
-    background: #128c8d 100%;
+    background: #102B46 100%;
 }
 
 
