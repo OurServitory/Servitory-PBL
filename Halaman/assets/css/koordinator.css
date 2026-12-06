@@ -137,8 +137,8 @@
 }
 
 .btn-confirm:hover {
-    background: #087f82;
-    border-color: #087f82;
+    background: #102B46 50%;
+    border-color: #102B46;
     box-shadow: 0 7px 14px rgba(7, 139, 141, 0.22);
     transform: translateY(-1px);
 }

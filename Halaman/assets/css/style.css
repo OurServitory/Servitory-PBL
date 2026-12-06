@@ -285,7 +285,7 @@ body {
 }
 
 .btn-login:hover {
-    background: #087f82;
+    background: #102B46 50%;
     box-shadow: 0 7px 16px rgba(7, 153, 155, 0.2);
     transform: translateY(-1px);
 }

@@ -459,7 +459,7 @@ body {
 
 .status-diterima {
     background: #e1f4f3;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .status-menunggu-konfirmasi {
@@ -474,7 +474,7 @@ body {
 
 .status-selesai {
     background: #e1f4f3;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .status-ditolak {
@@ -494,7 +494,7 @@ body {
 
 .urgency-rendah {
     background: #e1f4f3;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .logout-form {
@@ -538,7 +538,7 @@ body {
 
 .report-description summary {
     width: fit-content;
-    color: #087f82;
+    color: #102B46 50%;
     cursor: pointer;
     font-weight: 600;
 }
@@ -612,7 +612,7 @@ body {
 .badge-baru {
     border-color: #b8dcdd;
     background: #e1f4f3;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .btn-terima,
@@ -626,7 +626,7 @@ body {
 .btn-terima:hover,
 .btn-filter:hover,
 .page-btn.active:hover {
-    background: #087f82;
+    background: #102B46 50%;
 }
 
 .btn-tolak,
@@ -658,13 +658,13 @@ body {
 .status-box {
     background: #e1f4f3;
     border-color: #b8dcdd;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .status-box.status-box-received {
     border-color: #b8dcdd;
     background: #e1f4f3;
-    color: #087f82;
+    color: #102B46 50%;
 }
 
 .status-box.status-box-scheduled {
