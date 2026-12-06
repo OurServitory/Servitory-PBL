@@ -20,47 +20,147 @@
 /* Form konfirmasi */
 .confirmation-form {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 10px;
-    align-items: end;
+    grid-template-columns: 1fr;
+    gap: 10px;
     margin-top: 18px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
-.confirmation-form label {
-    grid-column: 1 / -1;
+.assignment-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.assignment-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.assignment-field label {
     color: var(--text-main);
     font-size: 12px;
     font-weight: 600;
 }
 
-.confirmation-form select {
+.confirmation-form select,
+.confirmation-form input[type="search"] {
+    width: 100%;
     min-width: 0;
     min-height: 38px;
+    height: 38px;
     padding: 8px 10px;
     border: 1px solid var(--border-color);
     border-radius: 7px;
     background: #fff;
     color: var(--text-main);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.confirmation-form select {
+    cursor: pointer;
+}
+
+.confirmation-form select:focus,
+.confirmation-form input[type="search"]:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(7, 139, 141, 0.12);
+}
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.confirmation-actions button {
+    min-width: 0;
+    width: 100%;
+}
+
+.btn-reject {
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid #e3b4b4;
+    border-radius: 8px;
+    background: #fff7f7;
+    color: #ad3030;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(173, 48, 48, 0.06);
+    transition: background-color 160ms ease, border-color 160ms ease,
+        color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.btn-reject:hover {
+    border-color: #cc8585;
+    background: #feecec;
+    color: #8f2424;
+    box-shadow: 0 6px 14px rgba(173, 48, 48, 0.12);
+    transform: translateY(-1px);
+}
+
+.btn-reject:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(173, 48, 48, 0.08);
+}
+
+.btn-reject:focus-visible {
+    outline: 3px solid rgba(173, 48, 48, 0.16);
+    outline-offset: 2px;
+    border-color: #cc8585;
 }
 
 .btn-confirm {
-    min-height: 38px;
-    padding: 8px 12px;
+    min-height: 40px;
+    padding: 9px 16px;
     border: 1px solid var(--secondary-color);
-    border-radius: 7px;
+    border-radius: 8px;
     background: var(--secondary-color);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 4px 10px rgba(7, 139, 141, 0.16);
+    transition: background-color 160ms ease, border-color 160ms ease,
+        box-shadow 160ms ease, transform 160ms ease;
 }
 
 .btn-confirm:hover {
     background: #087f82;
+    border-color: #087f82;
+    box-shadow: 0 7px 14px rgba(7, 139, 141, 0.22);
+    transform: translateY(-1px);
+}
+
+.btn-confirm:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 7px rgba(7, 139, 141, 0.16);
+}
+
+.btn-confirm:focus-visible {
+    outline: 3px solid rgba(7, 139, 141, 0.18);
+    outline-offset: 2px;
 }
 
 
 /* Tampilan mobile */
+@media (max-width: 760px) {
+    .assignment-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 520px) {
     .reports-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -70,7 +170,24 @@
         grid-template-columns: 1fr;
     }
 
-    .confirmation-form label {
-        grid-column: auto;
+    .assignment-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .confirmation-actions button {
+        flex: 1;
+        width: 100%;
+    }
+
+    .confirmation-form select,
+    .confirmation-form input[type="search"] {
+        padding-inline: 8px;
+        text-overflow: ellipsis;
     }
 }

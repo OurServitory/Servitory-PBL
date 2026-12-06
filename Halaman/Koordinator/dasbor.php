@@ -6,39 +6,75 @@ requireRole('koordinator');
 $urgencies = ['Tinggi', 'Menengah', 'Rendah'];
 $currentUser = currentUser();
 $tabId = authTabId();
-$message = isset($_GET['confirmed']) ? 'Urgensi berhasil ditentukan dan laporan dikonfirmasi untuk Teknisi.' : '';
+$message = '';
+if (isset($_GET['assigned'])) {
+    $message = 'Laporan berhasil dikonfirmasi dan ditugaskan kepada teknisi.';
+} elseif (isset($_GET['rejected'])) {
+    $message = 'Laporan berhasil ditolak.';
+}
 $error = '';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    // Memvalidasi input sebelum mengubah status dan urgensi laporan.
     verifyCsrfToken();
     $reportId = filter_var($_POST['report_id'] ?? null, FILTER_VALIDATE_INT);
     $urgency = $_POST['urgency'] ?? '';
+    $action = $_POST['action'] ?? '';
+    $technicianId = filter_var($_POST['technician_id'] ?? null, FILTER_VALIDATE_INT);
 
-    // Memastikan ID dan tingkat urgensi berasal dari pilihan yang valid.
-    if (!$reportId || !in_array($urgency, $urgencies, true)) {
-        $error = 'Laporan atau tingkat urgensi tidak valid.';
-    } else {
-        // Menandai laporan diterima, hanya jika belum pernah dikonfirmasi.
+    if (!$reportId) {
+        $error = 'Laporan tidak valid.';
+    } elseif ($action === 'reject') {
         $statement = $pdo->prepare(
             "UPDATE reports
-             SET urgency = :urgency, status = 'Diterima', confirmed_at = CURRENT_TIMESTAMP
+             SET status = 'Ditolak', urgency = NULL, confirmed_at = NULL,
+                 technician_id = NULL, completed_at = NULL
              WHERE id = :id AND status = 'Menunggu Konfirmasi'
                AND confirmed_at IS NULL AND urgency IS NULL"
         );
-        $statement->execute([
-            'urgency' => $urgency,
-            'id' => $reportId,
-        ]);
-
+        $statement->execute(['id' => $reportId]);
         if ($statement->rowCount() === 1) {
-            header('Location: ' . tabUrl('dasbor.php?confirmed=1'));
+            header('Location: ' . tabUrl('dasbor.php?rejected=1'));
             exit;
         }
-
         $error = 'Laporan sudah diproses atau statusnya telah berubah.';
+    } elseif ($action === 'assign') {
+        if (!in_array($urgency, $urgencies, true) || !$technicianId) {
+            $error = 'Pilih tingkat urgensi dan teknisi yang akan ditugaskan.';
+        } else {
+            $technicianStatement = $pdo->prepare(
+                "SELECT id FROM users WHERE id = :id AND role = 'teknisi'"
+            );
+            $technicianStatement->execute(['id' => $technicianId]);
+            if ($technicianStatement->fetchColumn() === false) {
+                $error = 'Teknisi yang dipilih tidak valid.';
+            } else {
+                $statement = $pdo->prepare(
+                    "UPDATE reports
+                     SET urgency = :urgency, status = 'Diterima',
+                         confirmed_at = CURRENT_TIMESTAMP, technician_id = :technician_id
+                     WHERE id = :id AND status = 'Menunggu Konfirmasi'
+                       AND confirmed_at IS NULL AND urgency IS NULL"
+                );
+                $statement->execute([
+                    'urgency' => $urgency,
+                    'technician_id' => $technicianId,
+                    'id' => $reportId,
+                ]);
+                if ($statement->rowCount() === 1) {
+                    header('Location: ' . tabUrl('dasbor.php?assigned=1'));
+                    exit;
+                }
+                $error = 'Laporan sudah diproses atau statusnya telah berubah.';
+            }
+        }
+    } else {
+        $error = 'Aksi laporan tidak valid.';
     }
 }
+
+$technicians = $pdo->query(
+    "SELECT id, name FROM users WHERE role = 'teknisi' ORDER BY name"
+)->fetchAll(PDO::FETCH_ASSOC);
 
 // Mengambil laporan yang masih menunggu konfirmasi koordinator.
 $reports = $pdo->query(
@@ -53,9 +89,11 @@ $reports = $pdo->query(
 
 $historyReports = $pdo->query(
     "SELECT r.id, r.ticket, r.title, r.reported_at, r.completed_at,
-            r.urgency, r.status, r.evidence_mime
+            r.urgency, r.status, r.evidence_mime,
+            technician.name AS technician_name
      FROM reports r
-     WHERE r.confirmed_at IS NOT NULL AND r.urgency IS NOT NULL
+     LEFT JOIN users technician ON technician.id = r.technician_id
+     WHERE r.status IN ('Ditolak', 'Diterima', 'Dijadwalkan', 'Selesai')
      ORDER BY r.reported_at DESC"
 )->fetchAll(PDO::FETCH_ASSOC);
 
@@ -74,7 +112,7 @@ $statusClasses = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Koordinator / Dasbor - Servitory</title>
     <link rel="stylesheet" href="../assets/css/teknisi.css">
-    <link rel="stylesheet" href="../assets/css/koordinator.css">
+    <link rel="stylesheet" href="../assets/css/koordinator.css?v=2">
     <link rel="stylesheet" href="../assets/css/app-polish.css?v=7">
 </head>
 
@@ -131,14 +169,34 @@ $statusClasses = [
                                 <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
                                 <input type="hidden" name="tab" value="<?= h($tabId) ?>">
                                 <input type="hidden" name="report_id" value="<?= (int) $report['id'] ?>">
-                                <label for="urgency-<?= (int) $report['id'] ?>">Tingkat urgensi</label>
-                                <select id="urgency-<?= (int) $report['id'] ?>" name="urgency" required>
-                                    <option value="">Pilih urgensi</option>
-                                    <?php foreach ($urgencies as $urgency): ?>
-                                        <option value="<?= h($urgency) ?>"><?= h($urgency) ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                                <button class="btn-confirm" type="submit">Tentukan &amp; konfirmasi</button>
+                                <div class="assignment-fields">
+                                    <div class="assignment-field">
+                                        <label for="urgency-<?= (int) $report['id'] ?>">Tingkat urgensi</label>
+                                        <select id="urgency-<?= (int) $report['id'] ?>" name="urgency">
+                                            <option value="">Pilih urgensi</option>
+                                            <?php foreach ($urgencies as $urgency): ?>
+                                                <option value="<?= h($urgency) ?>"><?= h($urgency) ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                    <div class="assignment-field">
+                                        <label for="technician-search-<?= (int) $report['id'] ?>">Cari teknisi</label>
+                                        <select
+                                            id="technician-search-<?= (int) $report['id'] ?>"
+                                            class="technician-search"
+                                            name="technician_id"
+                                        >
+                                            <option value="">Pilih teknisi</option>
+                                            <?php foreach ($technicians as $technician): ?>
+                                                <option value="<?= (int) $technician['id'] ?>"><?= h($technician['name']) ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="confirmation-actions">
+                                    <button class="btn-confirm" type="submit" name="action" value="assign">Konfirmasi &amp; tugaskan</button>
+                                    <button class="btn-reject" type="submit" name="action" value="reject" data-confirm="Tolak laporan ini?">Tolak</button>
+                                </div>
                             </form>
                         </article>
                     <?php endforeach; ?>
@@ -169,13 +227,14 @@ $statusClasses = [
                             <th scope="col">Tanggal Selesai</th>
                             <th scope="col">Bukti</th>
                             <th scope="col">Urgensi</th>
+                            <th scope="col">Teknisi</th>
                             <th scope="col">Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if ($historyReports === []): ?>
                             <tr>
-                                <td colspan="7">Belum ada riwayat laporan terkonfirmasi.</td>
+                                <td colspan="8">Belum ada riwayat laporan terkonfirmasi.</td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($historyReports as $report): ?>
@@ -197,6 +256,7 @@ $statusClasses = [
                                     <td><span
                                             class="badge <?= h('urgency-' . strtolower($report['urgency'])) ?>"><?= h($report['urgency']) ?></span>
                                     </td>
+                                    <td><?= h($report['technician_name'] ?? '-') ?></td>
                                     <td><span
                                             class="badge <?= h($statusClasses[$report['status']]) ?>"><?= h($report['status']) ?></span>
                                     </td>
@@ -209,6 +269,25 @@ $statusClasses = [
         </section>
     </main>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
+    <script>
+        document.querySelectorAll('.confirmation-form').forEach(function(form) {
+            const technicianSearch = form.querySelector('.technician-search');
+
+            form.addEventListener('submit', function(event) {
+                const rejectButton = event.submitter;
+                if (rejectButton && rejectButton.value === 'reject') {
+                    if (!window.confirm(rejectButton.dataset.confirm || 'Tolak laporan ini?')) {
+                        event.preventDefault();
+                    }
+                    return;
+                }
+                if (form.querySelector('[name="urgency"]').value === '' || technicianSearch.value === '') {
+                    event.preventDefault();
+                    alert('Pilih tingkat urgensi dan nama teknisi yang tersedia dari daftar pencarian.');
+                }
+            });
+        });
+    </script>
     <script src="../assets/js/live-updates.js"></script>
 </body>
 

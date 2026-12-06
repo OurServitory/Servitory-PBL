@@ -12,21 +12,18 @@ $maxEvidenceBytes = 5 * 1024 * 1024;
 require_once __DIR__ . '/../includes/report_evidence.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    // Membaca aksi teknisi dan memastikan ID laporan valid.
+    // Teknisi hanya menjadwalkan atau menyelesaikan tugas yang ditugaskan koordinator.
     verifyCsrfToken();
     $action = $_POST['action'] ?? '';
     $reportId = filter_var($_POST['report_id'] ?? null, FILTER_VALIDATE_INT);
     $transitions = [
-        'accept' => ['Diterima', 'Diterima', true],
-        'reject' => ['Diterima', 'Ditolak', false],
-        'schedule' => ['Diterima', 'Dijadwalkan', false],
-        'complete' => ['Dijadwalkan', 'Selesai', false],
+        'schedule' => ['Diterima', 'Dijadwalkan'],
+        'complete' => ['Dijadwalkan', 'Selesai'],
     ];
 
     if (!$reportId || !isset($transitions[$action])) {
         $error = 'Aksi laporan tidak valid.';
     } else {
-        // Menolak atau menjadwalkan laporan milik teknisi.
         $completionEvidenceHex = '';
         $completionEvidenceMime = null;
         // Foto bukti perbaikan wajib divalidasi untuk aksi penyelesaian.
@@ -45,15 +42,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
 
         if ($error === '') {
-            [$fromStatus, $toStatus, $assignOnAccept] = $transitions[$action];
-            if ($assignOnAccept) {
-                // Terima laporan dan tugaskan kepada teknisi yang sedang login.
-                $statement = $pdo->prepare(
-                    "UPDATE reports SET technician_id = :technician_id
-                     WHERE id = :id AND status = :status AND technician_id IS NULL
-                       AND confirmed_at IS NOT NULL AND urgency IS NOT NULL"
-                );
-            } elseif ($action === 'complete') {
+            [$fromStatus, $toStatus] = $transitions[$action];
+            if ($action === 'complete') {
                 // Simpan bukti perbaikan dan ubah status menjadi selesai.
                 $statement = $pdo->prepare(
                     "UPDATE reports
@@ -62,14 +52,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                          completion_evidence_data = decode(:completion_evidence_hex, 'hex'),
                          completion_evidence_mime = :completion_evidence_mime
                      WHERE id = :id AND status = :status
-                       AND (technician_id IS NULL OR technician_id = :technician_match)
+                       AND technician_id = :technician_match
                        AND confirmed_at IS NOT NULL AND urgency IS NOT NULL"
                 );
             } else {
                 $statement = $pdo->prepare(
                     'UPDATE reports SET status = :new_status, technician_id = :technician_id
                      WHERE id = :id AND status = :status
-                       AND (technician_id IS NULL OR technician_id = :technician_match)
+                       AND technician_id = :technician_match
                        AND confirmed_at IS NOT NULL AND urgency IS NOT NULL'
                 );
             }
@@ -79,25 +69,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 'id' => $reportId,
                 'status' => $fromStatus,
             ];
-            if (!$assignOnAccept) {
-                $parameters['new_status'] = $toStatus;
-                $parameters['technician_match'] = $technicianId;
-                if ($action === 'complete') {
-                    $parameters['completion_evidence_hex'] = $completionEvidenceHex;
-                    $parameters['completion_evidence_mime'] = $completionEvidenceMime;
-                }
+            $parameters['new_status'] = $toStatus;
+            $parameters['technician_match'] = $technicianId;
+            if ($action === 'complete') {
+                $parameters['completion_evidence_hex'] = $completionEvidenceHex;
+                $parameters['completion_evidence_mime'] = $completionEvidenceMime;
             }
             $statement->execute($parameters);
 
             if ($statement->rowCount() === 1) {
                 $message = [
-                    'accept' => 'Laporan berhasil diterima dan ditugaskan kepada Anda.',
-                    'reject' => 'Laporan berhasil ditolak.',
                     'schedule' => 'Perbaikan berhasil dijadwalkan.',
                     'complete' => 'Laporan berhasil ditandai selesai.',
                 ][$action];
             } else {
-                $error = 'Laporan sudah diproses teknisi lain atau statusnya telah berubah.';
+                $error = 'Laporan bukan tugas Anda atau statusnya telah berubah.';
             }
         }
     }
@@ -112,7 +98,7 @@ $statement = $pdo->prepare(
      LEFT JOIN users technician ON technician.id = r.technician_id
      WHERE r.status IN ('Diterima', 'Dijadwalkan')
        AND r.confirmed_at IS NOT NULL AND r.urgency IS NOT NULL
-       AND (r.technician_id IS NULL OR r.technician_id = :technician_id)
+       AND r.technician_id = :technician_id
      ORDER BY CASE r.urgency
                   WHEN 'Tinggi' THEN 1
                   WHEN 'Menengah' THEN 2
@@ -122,8 +108,8 @@ $statement = $pdo->prepare(
 );
 $statement->execute(['technician_id' => $technicianId]);
 $reports = $statement->fetchAll(PDO::FETCH_ASSOC);
-// Menghitung jumlah laporan baru yang belum diambil teknisi mana pun.
-$pendingCount = count(array_filter($reports, static fn ($report) => $report['status'] === 'Diterima' && $report['technician_name'] === null));
+// Menghitung jumlah tugas baru yang belum dijadwalkan oleh teknisi.
+$pendingCount = count(array_filter($reports, static fn ($report) => $report['status'] === 'Diterima'));
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -163,7 +149,7 @@ $pendingCount = count(array_filter($reports, static fn ($report) => $report['sta
                     <span class="eyebrow">PORTAL TEKNISI</span>
                     <h2>Laporan aktif</h2>
                 </div>
-                <span class="info-text"><?= $pendingCount ?> laporan baru menunggu diambil</span>
+                <span class="info-text"><?= $pendingCount ?> laporan baru ditugaskan kepada Anda</span>
             </div>
             <div class="reports-grid">
                 <?php if ($reports === []): ?>
@@ -188,20 +174,7 @@ $pendingCount = count(array_filter($reports, static fn ($report) => $report['sta
                                 <p class="report-detail"><strong>Bukti:</strong> <a class="evidence-link" href="<?= h(tabUrl('../Bukti.php?id=' . (int) $report['id'])) ?>" target="_blank" rel="noopener">Lihat foto</a></p>
                             <?php endif; ?>
                             <div class="card-actions">
-                                <?php if ($report['status'] === 'Diterima' && $report['technician_name'] === null): ?>
-                                    <form method="post" action="dasbor.php">
-                                        <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
-                                        <input type="hidden" name="tab" value="<?= h($tabId) ?>">
-                                        <input type="hidden" name="report_id" value="<?= (int) $report['id'] ?>">
-                                        <button class="btn-terima" type="submit" name="action" value="accept">Terima</button>
-                                    </form>
-                                    <form method="post" action="dasbor.php" data-confirm="Tolak laporan ini?">
-                                        <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
-                                        <input type="hidden" name="tab" value="<?= h($tabId) ?>">
-                                        <input type="hidden" name="report_id" value="<?= (int) $report['id'] ?>">
-                                        <button class="btn-tolak" type="submit" name="action" value="reject">Tolak</button>
-                                    </form>
-                                <?php elseif ($report['status'] === 'Diterima'): ?>
+                                <?php if ($report['status'] === 'Diterima'): ?>
                                     <form method="post" action="dasbor.php">
                                         <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
                                         <input type="hidden" name="tab" value="<?= h($tabId) ?>">
